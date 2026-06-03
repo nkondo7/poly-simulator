@@ -1,0 +1,441 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color: #0f172a;
+  background: #f8fafc;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.appShell {
+  min-height: 100vh;
+  padding: 14px;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+}
+
+.appInner {
+  width: min(1500px, 100%);
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.2vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.header p {
+  margin: 6px 0 0;
+  color: #475569;
+  font-size: 0.92rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px 14px;
+  color: #475569;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendLine {
+  display: inline-block;
+  width: 30px;
+  height: 4px;
+  border-radius: 999px;
+}
+
+.legendLine.manual {
+  background: #4f46e5;
+}
+
+.legendLine.leastSquares {
+  background: #f43f5e;
+}
+
+.legendLine.trueFunction {
+  height: 0;
+  border-top: 3px dashed #059669;
+}
+
+.legendDot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 450px;
+  gap: 12px;
+}
+
+.plotCard,
+.panelCard {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+}
+
+.plotCard {
+  padding: 12px;
+}
+
+.plotSvg {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 124px);
+  min-height: 430px;
+  max-height: 650px;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.gridLine {
+  stroke: #e2e8f0;
+  stroke-width: 1;
+}
+
+.axisLine {
+  stroke: #334155;
+  stroke-width: 2;
+}
+
+.tickLabel {
+  fill: #64748b;
+  font-size: 12px;
+}
+
+.axisLabel {
+  fill: #334155;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dataPoint {
+  fill: rgba(15, 23, 42, 0.72);
+}
+
+.manualCurve {
+  stroke: #4f46e5;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.leastSquaresCurve {
+  stroke: #f43f5e;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trueFunctionCurve {
+  stroke: #059669;
+  stroke-width: 3;
+  stroke-dasharray: 8 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.62;
+}
+
+.sidePanel {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.panelCard {
+  padding: 14px;
+}
+
+.controlBlock + .controlBlock {
+  margin-top: 12px;
+}
+
+.controlLabel {
+  margin-bottom: 6px;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.degreeGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.smallButton,
+.actionButton,
+.toggleTrueButton {
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0f172a;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.smallButton:hover,
+.actionButton:hover,
+.toggleTrueButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.1);
+}
+
+.smallButton {
+  min-height: 34px;
+  padding: 6px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.smallButton.active {
+  border-color: #4f46e5;
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+.sliderGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin-top: 14px;
+}
+
+.sliderBlock {
+  min-width: 0;
+}
+
+.sliderHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  color: #334155;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.valueBadge {
+  min-width: 54px;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.74rem;
+  text-align: right;
+}
+
+input[type='range'] {
+  width: 100%;
+  accent-color: #4f46e5;
+}
+
+.buttonGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.actionButton {
+  min-height: 40px;
+  padding: 8px 10px;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.actionButton.primary {
+  border-color: #4f46e5;
+  background: #4f46e5;
+  color: #ffffff;
+}
+
+.actionButton.secondary {
+  background: #ffffff;
+}
+
+.toggleTrueButton {
+  width: 100%;
+  min-height: 38px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.toggleTrueButton.on {
+  background: #f0fdf4;
+}
+
+.resultCard {
+  display: grid;
+  gap: 12px;
+}
+
+.formulaBox {
+  overflow-wrap: anywhere;
+  border-radius: 16px;
+  background: #0f172a;
+  padding: 14px 12px;
+  color: #ffffff;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.metric {
+  border-radius: 16px;
+  padding: 12px;
+  text-align: center;
+}
+
+.manualMetric {
+  background: #eef2ff;
+  color: #312e81;
+}
+
+.leastSquaresMetric {
+  background: #fff1f2;
+  color: #881337;
+}
+
+.metricLabel {
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.metricValue {
+  margin-top: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.leastSquaresBox,
+.noteBox,
+.descriptionBox {
+  border-radius: 16px;
+  padding: 12px;
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.leastSquaresBox,
+.noteBox {
+  background: #fff1f2;
+  color: #881337;
+}
+
+.leastSquaresTitle {
+  font-weight: 900;
+  text-align: center;
+}
+
+.leastSquaresFormula {
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.descriptionBox {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+@media (max-width: 1180px) {
+  .mainGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .sidePanel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .plotSvg {
+    height: min(62vh, 620px);
+  }
+}
+
+@media (max-width: 820px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .legend {
+    justify-content: flex-start;
+  }
+
+  .sidePanel {
+    grid-template-columns: 1fr;
+  }
+
+  .sliderGrid,
+  .metricGrid,
+  .buttonGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .plotSvg {
+    min-height: 360px;
+  }
+}
